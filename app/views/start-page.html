@@ -1,0 +1,50 @@
+<!--Loads master template from a HTML file -->
+{% extends "layout.html" %}
+
+<!--Imports macros for breadcrumb, button and inset text components -->
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "inset-text/macro.njk" import insetText %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+<!-- Page breadcrumb -->
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+<!--This is the start page of the service. It should explain what the service does and who can use it. It should also set expectations about how long it will take to complete the service.-->
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      <h1 class="nhsuk-heading-xl">Find a pharmacy</h1>
+      <p>Use this service to:</p>
+
+      <ul>
+        <li>find the pharmacies nearest to you</li>
+        <li>view which services are available</li>
+        <li>add pharmacies to a list of favourites</li>
+      </ul>
+
+      <p>Searching takes around 2 minutes.</p>
+
+      <h2 class="nhsuk-heading-l"> Before you start</h2>
+      <p>You can only use this service if you live in the UK.</p>
+
+      {{ button({
+        text: "Start now",
+        href: "/question-page"
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

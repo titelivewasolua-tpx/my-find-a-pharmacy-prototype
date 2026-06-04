@@ -16,11 +16,15 @@
 <!-- Header code examples can be found at https://service-manual.nhs.uk/design-system/components/header -->
 {% block header %}
   {{ header({
-    service: {
-      text: serviceName,
-      href: "/"
-    }
-  }) }}
+  logo: {
+    href: "#",
+    ariaLabel: "Totally real service"
+  },
+  service: {
+    text: "Totally real service",
+    href: "#"
+  }
+}) }}
 {% endblock %}
 
 <!-- Edit the footer -->

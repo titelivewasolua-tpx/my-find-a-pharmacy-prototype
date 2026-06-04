@@ -1,0 +1,82 @@
+<!-- Loads master template from an HTML file -->
+{% extends "layout.html" %}
+
+<!-- Imports all required NHSUK components -->
+{% from "back-link/macro.njk" import backLink %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "input/macro.njk" import input %}
+{% from "button/macro.njk" import button %}
+
+<!-- Page back link -->
+{% block beforeContent %}
+  {{ backLink({
+    "href": "/question-page",
+    "text": "Back",
+    "classes": "nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0"
+  }) }}
+{% endblock %}
+
+<!-- Main page content block -->
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+       
+        <h1 class="nhsuk-heading-xl">Search results for {{ data['postcode'] }} </h1>
+        <p class="nhsuk-body-l">We found 2 pharmacies near you.</p>
+
+         <!-- 1. Nunjucks Array: Setting up the pharmacy dummy data -->
+      {% set pharmacies = [
+        {
+          name: "Pharmacy Name 1",
+          distance: "0.1 miles away",
+          hours: "Mon - Sun, 9:30am - 6pm",
+          address: "10 Street, P0ST C0D3"
+        },
+        {
+          name: "Pharmacy Name 2",
+          distance: "0.4 miles away",
+          hours: "Mon - Fri, 9:00am - 5:30pm",
+          address: "22 High Street, P0ST C0D4"
+        }
+      ] %}
+
+       <!-- 2. Nunjucks Loop: Loops through each pharmacy item automatically -->
+      {% for pharmacy in pharmacies %}
+        
+        <!-- Clean, reusable card layout block with NHS spacing -->
+        <div class="nhsuk-u-padding-bottom-6 nhsuk-u-margin-bottom-6" style="border-bottom: 1px solid #d8dde0;">
+          
+          <!-- Distance Badge -->
+          <p class="nhsuk-body-s nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-1">
+            {{ pharmacy.distance }}
+          </p>
+
+          <!-- Clickable Pharmacy Name Heading -->
+          <h2 class="nhsuk-heading-m nhsuk-u-margin-bottom-2">
+            <a href="#">{{ pharmacy.name }}</a>
+          </h2>
+
+          <!-- Opening Hours Details -->
+          <p class="nhsuk-body-s nhsuk-u-margin-bottom-2">
+            <strong class="nhsuk-u-font-weight-bold">Opening hours:</strong><br>
+            {{ pharmacy.hours }}
+          </p>
+
+          <!-- Address Details -->
+          <p class="nhsuk-body-s nhsuk-u-margin-bottom-3">
+            <strong class="nhsuk-u-font-weight-bold">Address:</strong><br>
+            {{ pharmacy.address }}
+          </p>
+
+          <!-- Website Action Link -->
+          <p class="nhsuk-body-s nhsuk-u-margin-bottom-0">
+            <a href="#">View website</a>
+          </p>  
+        
+        </div>
+
+      {% endfor %}
+        
+    </div>
+  </div>
+{% endblock %}

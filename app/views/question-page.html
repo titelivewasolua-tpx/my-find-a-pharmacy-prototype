@@ -1,0 +1,60 @@
+<!-- Loads master template from an HTML file -->
+{% extends "layout.html" %}
+
+<!-- Imports all required NHSUK components -->
+{% from "back-link/macro.njk" import backLink %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "input/macro.njk" import input %}
+{% from "button/macro.njk" import button %}
+
+<!-- Page back link -->
+{% block beforeContent %}
+  {{ backLink({
+    "href": "/start-page",
+    "text": "Back",
+    "classes": "nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0"
+  }) }}
+{% endblock %}
+
+<!-- Main page content block -->
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      <!-- Standard HTML form container -->
+      <form action="/content-page" method="post">
+
+        <!-- Nunjucks Fieldset wraps the question group -->
+        {% call fieldset({
+          legend: {
+            text: "What is your postcode?",
+            size: "l",
+            isPageHeading: true
+          }
+        }) %}
+
+          <!-- Nunjucks Input automatically creates the label, hint, and aria attributes -->
+          {{ input({
+            label: {
+              text: "Enter a full postcode in England."
+            },
+            hint: {
+              text: "For example, LS1 1AB"
+            },
+            classes: "nhsuk-input--width-10",
+            id: "example-with-hint-text",
+            name: "example-with-hint-text"
+          }) }}
+
+        {% endcall %}
+
+        <!-- Nunjucks Button for form submission -->
+        {{ button({
+          text: "Find pharmacies"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
